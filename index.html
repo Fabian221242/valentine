@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- floating hearts background -->
+    <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+
+    <!-- START -->
+    <section class="screen active" id="start">
+      <div class="decor-left" aria-hidden="true">
+        <span>❤</span><span>❤</span><span>❤</span><span>❤</span><span>❤</span>
+      </div>
+
+      <div class="decor-note" aria-hidden="true">
+        <div class="note-big">14</div>
+        <div class="note-big">FEB</div>
+      </div>
+
+      <div class="decor-plane" aria-hidden="true">✈️</div>
+
+      <div class="start-center">
+        <div class="bunnies" aria-hidden="true">🐰💞🐰</div>
+        <h1 class="title">Hey there,<br>Will you be my Valentine?</h1>
+
+        <div class="start-row" id="startButtons">
+          <button class="pill" id="yesBtn">YES OF COURSE</button>
+
+          <div class="no-wrap" id="noWrap">
+            <button class="pill" id="noBtn">NO THANK YOU</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NO -->
+    <section class="screen" id="noScreen">
+      <div class="no-center">
+        <div class="broken" aria-hidden="true">💔</div>
+        <h1 class="title">Try again please :(</h1>
+        <button class="pill" id="tryAgain">Try Again</button>
+      </div>
+    </section>
+
+    <!-- YES / GIFTS -->
+    <section class="screen" id="yesScreen">
+      <div class="yes-wrap">
+        <div class="yes-heart" aria-hidden="true">💖</div>
+
+        <h1 class="title">Yay, you said yes!</h1>
+        <p class="subtitle">I made all these for you hehe</p>
+
+        <!-- Gift buttons (centered, not too high) -->
+        <div class="gift-pills">
+          <button class="giftpill" id="gift1Btn">Gift 1</button>
+          <button class="giftpill" id="gift2Btn">Gift 2</button>
+          <button class="giftpill" id="gift3Btn">Gift 3</button>
+        </div>
+
+        <div class="yes-fire" aria-hidden="true">🎆❤️</div>
+        <div class="yes-mail" aria-hidden="true">💌</div>
+
+        <button class="pill pill-wide" data-back="start">Back</button>
+      </div>
+    </section>
+
+    <!-- GIFT 1 -->
+    <section class="screen" id="gift1">
+      <div class="gift-wrap">
+        <div class="gift-title">Your Rose Bouquet</div>
+
+        <div class="gift1-stage">
+          <!-- main frame -->
+         <div class="frame">
+  <img src="bouquet_no_bg.png" alt="Rose Bouquet" class="bouquet-img">
+</div>
+
+          <!-- bubbles positioned around like screenshot -->
+          <div class="bubble b1">I will always love you no matter what</div>
+          <div class="bubble b2">You will forever be my only option.</div>
+          <div class="bubble b3">I can’t imagine a life without you in it</div>
+          <div class="bubble b4">Your are my bebuuuu</div>
+
+          <button class="heart-next" id="toGift2" aria-label="Next">❤️</button>
+          <div class="clickme" aria-hidden="true">click me</div>
+        </div>
+
+        <button class="pill pill-wide" data-back="yesScreen">Back</button>
+      </div>
+    </section>
+
+    <!-- GIFT 2 -->
+    <section class="screen" id="gift2">
+      <div class="gift-wrap">
+        <div class="gift-title">Words from my <span class="u">Heart</span></div>
+
+        <div class="gift2-stage">
+          <div class="paper">
+            <div class="paper-lines"></div>
+            <div class="paper-text">
+              <strong>My princess,</strong><br><br>
+
+              Happy Valentine's Day! I love you. I miss you every minute of my life.
+              I really miss our everyday calls. You are the most beautiful woman in this world.<br><br>
+
+              I am coming soon. I know you are not happy about that because you think it will be worse,
+              but I know that everything will be fine and I really can't wait to see you again.<br><br>
+
+              I can't see you with another guy. The only guy that is perfect for you is me.
+              So I will give my best.<br><br>
+
+              I hope you like this gift. I know it is not that special for you, but you know the distance —
+              I try my best. And yeah, real flowers are better, but soon when I come I will bring you some.<br><br>
+
+              I really can't wait to learn Quran with you in Ramadan, of course when you are in the mood.<br><br>
+
+              You are perfect. Have a nice day.<br><br>
+
+              <strong>Your future Husband &lt;3</strong>
+            </div>
+          </div>
+
+          <div class="xoxo" aria-hidden="true">XOXO</div>
+
+          <button class="heart-next" id="toGift3" aria-label="Next">❤️</button>
+          <div class="clickme" aria-hidden="true">click me</div>
+        </div>
+
+        <button class="pill pill-wide" data-back="yesScreen">Back</button>
+      </div>
+    </section>
+
+    <!-- GIFT 3 -->
+    <section class="screen" id="gift3">
+  <div class="gift-wrap">
+    <div class="gift-title">The most beautyful girl in this world is :</div>
+
+    <div class="gift3-stage">
+      <div class="photoBox">
+        <img src="./girl.jpg.jpg" alt="My Girl" class="girl-img">
+      </div>
+    </div>
+
+    <button class="pill pill-wide" data-back="yesScreen">Back</button>
+  </div>
+</section>
+
+  <script src="script.js"></script>
+</body>
+</html>

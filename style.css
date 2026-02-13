@@ -1,0 +1,414 @@
+:root{
+  --bg1:#ffd6e7;
+  --bg2:#f4a9c2;
+  --ink:#b31e4b;
+  --ink2:#7b1232;
+  --shadow: 0 12px 30px rgba(0,0,0,.12);
+  --card: rgba(255,255,255,.60);
+  --card2: rgba(255,255,255,.75);
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+  background: radial-gradient(1100px 800px at 50% -20%, #fff 0%, var(--bg1) 42%, var(--bg2) 100%);
+  color: var(--ink2);
+  display:flex;
+  justify-content:center;
+  overflow-x:hidden;
+}
+
+.app{
+  width: min(430px, 100%);
+  min-height:100svh;
+  padding: 18px 14px 28px;
+  position:relative;
+}
+
+/* screens + smooth in */
+.screen{ display:none; opacity:0; transform: translateY(10px); }
+.screen.active{ display:block; animation: in .22s ease forwards; }
+@keyframes in{ to{ opacity:1; transform: translateY(0);} }
+
+.title{
+  margin:0;
+  font-size: 30px;
+  line-height: 1.05;
+  color: var(--ink);
+  text-shadow: 0 2px 0 rgba(255,255,255,.65);
+}
+
+.subtitle{
+  margin: 6px 0 0;
+  font-size: 14px;
+  opacity:.9;
+}
+
+/* pill buttons like screenshot */
+.pill{
+  border:none;
+  cursor:pointer;
+  padding: 14px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffd0df 0%, #f4a9c2 100%);
+  color: var(--ink2);
+  font-weight: 850;
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, filter .12s ease;
+}
+.pill:active{ transform: scale(.98); }
+.pill:hover{ filter: brightness(1.03); }
+.pill-wide{ width: min(360px, 92%); margin: 18px auto 0; display:block; }
+
+/* START layout */
+.start-center{
+  min-height: calc(100svh - 46px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap: 14px;
+  padding-top: 8px;
+}
+
+.bunnies{ font-size:46px; margin-bottom:-10px; }
+
+.start-row{
+  display:flex;
+  gap: 14px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top: 10px;
+  width:100%;
+}
+
+.no-wrap{
+  position:relative;
+  display:inline-block;
+  transition: transform .18s ease;
+  will-change: transform;
+}
+
+/* Decorations like screenshot */
+.decor-left{
+  position:absolute;
+  left: 8px;
+  top: 14px;
+  font-size: 18px;
+  line-height: 1.2;
+  opacity:.9;
+  transform: rotate(-6deg);
+}
+.decor-left span{ display:block; }
+
+.decor-note{
+  position:absolute;
+  right: 12px;
+  top: 18px;
+  background:#fff;
+  padding: 10px 12px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transform: rotate(8deg);
+  border: 2px dashed rgba(179,30,75,.35);
+}
+.note-big{
+  font-weight: 1000;
+  color: var(--ink);
+  font-size: 18px;
+  margin-top: -2px;
+}
+
+.decor-plane{
+  position:absolute;
+  left: 18px;
+  bottom: 16px;
+  font-size: 34px;
+  opacity:.85;
+  transform: rotate(-18deg);
+}
+
+/* NO screen */
+.no-center{
+  min-height: calc(100svh - 46px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  gap: 14px;
+}
+.broken{ font-size: 62px; }
+
+/* YES screen: put gift selection in the middle (not too high) */
+.yes-wrap{
+  min-height: calc(100svh - 46px);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;   /* <- centers like screenshot */
+  text-align:center;
+  position:relative;
+  padding-top: 8px;
+}
+
+.yes-heart{
+  position:absolute;
+  left: 12px;
+  top: 12px;
+  font-size: 28px;
+}
+
+.gift-pills{
+  width: min(360px, 92%);
+  display:flex;
+  justify-content:space-between;
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.giftpill{
+  flex:1;
+  border:none;
+  cursor:pointer;
+  border-radius: 16px;
+  padding: 18px 10px;
+  background: linear-gradient(180deg, #ffd6e7 0%, #f3a9c2 100%);
+  box-shadow: var(--shadow);
+  font-weight: 900;
+  color: rgba(123,18,50,.9);
+  transition: transform .12s ease;
+}
+.giftpill:active{ transform: scale(.99); }
+
+.yes-fire{
+  position:absolute;
+  left: 10px;
+  bottom: 40px;
+  font-size: 34px;
+  opacity:.9;
+}
+.yes-mail{
+  position:absolute;
+  right: 10px;
+  bottom: 42px;
+  font-size: 38px;
+  opacity:.95;
+}
+
+/* Gifts wrapper */
+.gift-wrap{
+  min-height: calc(100svh - 46px);
+  padding-top: 14px;
+  position:relative;
+}
+
+.gift-title{
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--ink);
+  text-shadow: 0 2px 0 rgba(255,255,255,.65);
+  padding: 4px 6px 10px;
+}
+
+.u{ text-decoration: underline; }
+
+/* Gift 1: stage + bubbles around */
+.gift1-stage{
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  position:relative;
+  padding: 10px 0 80px;
+}
+
+.frame{
+  width: min(320px, 92%);
+  margin: 18px auto 0;
+  padding: 14px 12px;
+  border-radius: 22px;
+  background: var(--card);
+  border: 3px solid rgba(179,30,75,.28);
+  box-shadow: var(--shadow);
+}
+
+/* bubbles placed similar to screenshot */
+.bubble{
+  position:absolute;
+  max-width: 170px;
+  background: var(--card2);
+  border: 1px solid rgba(179,30,75,.18);
+  border-radius: 16px;
+  padding: 10px 10px;
+  font-weight: 750;
+  font-size: 12.5px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.08);
+}
+
+.b1{ left: 12px; top: 10px; }
+.b2{ right: 10px; top: 38px; }
+.b3{ left: 22px; bottom: 92px; max-width: 190px; }
+.b4{
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;   /* kleiner Wert = weiter unten */
+  max-width: 220px;
+}
+
+
+/* Gift 2 paper */
+.gift2-stage{
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  position:relative;
+  padding: 6px 0 80px;
+}
+
+.paper{
+  width: min(360px, 92%);
+  margin: 12px auto 0;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  position:relative;
+  overflow:hidden;
+  border: 1px solid rgba(179,30,75,.16);
+}
+
+/* fake notebook lines */
+.paper-lines{
+  position:absolute;
+  inset:0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(179,30,75,.00) 0px,
+    rgba(179,30,75,.00) 20px,
+    rgba(179,30,75,.10) 21px
+  );
+  opacity:.55;
+  pointer-events:none;
+}
+
+.paper-text{
+  position:relative;
+  padding: 16px 14px 18px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(40,10,22,.86);
+  font-weight: 650;
+}
+
+.xoxo{
+  position:absolute;
+  right: 12px;
+  top: 30px;   /* höher */
+  font-weight: 1000;
+  font-size: 44px;
+  transform: rotate(6deg);
+}
+
+/* Gift 3 photo */
+.gift3-stage{
+  width: 100%;
+  max-width: 390px;
+  margin: 0 auto;
+  padding-top: 6px;
+}
+
+.photoBox{
+  width: min(360px, 92%);
+  margin: 12px auto 0;
+  border-radius: 22px;
+  background: var(--card);
+  border: 2px dashed rgba(179,30,75,.35);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+  aspect-ratio: 9 / 16;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+/* ===== GIFT 3 IMAGE ===== */
+
+.girl-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+
+#placeholder{
+  padding: 18px;
+  text-align:center;
+  font-weight: 900;
+  opacity:.9;
+}
+
+input[type="file"]{
+  width: min(360px, 92%);
+  margin: 12px auto 0;
+  display:block;
+}
+
+/* heart next button bottom-right (like screenshot “click me” near it) */
+.heart-next{
+  position:absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 54px;
+  height: 54px;
+  border:none;
+  border-radius: 999px;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #ffd6e7 35%, #f4a9c2 100%);
+  box-shadow: var(--shadow);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 24px;
+  transition: transform .12s ease;
+}
+.heart-next:active{ transform: scale(.98); }
+
+.clickme{
+  position:absolute;
+  right: 18px;
+  bottom: 76px;
+  font-weight: 900;
+  color: rgba(123,18,50,.75);
+  font-size: 14px;
+}
+
+/* floating hearts background */
+.float-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.float-heart{
+  position:absolute;
+  bottom:-40px;
+  opacity: .55;
+  animation: floatUp linear forwards;
+}
+
+@keyframes floatUp{
+  from{ transform: translateY(0) translateX(0) rotate(0deg); }
+  to{ transform: translateY(-120vh) translateX(var(--drift)) rotate(180deg); }
+}
+
+@media (max-width: 360px){
+  .title{ font-size: 28px; }
+  .gift-title{ font-size: 26px; }
+  .gift-pills{ flex-direction:column; }
+  .giftpill{ width:100%; }
+}
